@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hajar Laaouina— CV </title>
+ 
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+ 
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+ 
+  <!-- jQuery -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+ 
+  <!-- React & Babel (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+ 
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+ 
+  <!-- ══════════════════════════════════════
+       CURSOR CUSTOM
+  ══════════════════════════════════════ -->
+ 
+  <!-- ══════════════════════════════════════
+       LOADER
+  ══════════════════════════════════════ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <span class="loader-bracket">{</span>
+      <span class="loader-text" id="loaderText">Loading...</span>
+      <span class="loader-bracket">}</span>
+    </div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+ 
+  <!-- ══════════════════════════════════════
+       NAVIGATION
+  ══════════════════════════════════════ -->
+  <nav id="navbar">
+    
+    <ul class="nav-links">
+      <li><a href="#about" class="nav-link">À propos</a></li>
+      <li><a href="#skills" class="nav-link">Compétences</a></li>
+      <li><a href="#education" class="nav-link">Formation</a></li>
+      <li><a href="#projects" class="nav-link">Projets</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+      Me contacter
+    </button>
+    <div class="nav-hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+ 
+  <!-- ══════════════════════════════════════
+       HEADER / HERO
+  ══════════════════════════════════════ -->
+  <header id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+ 
+    <div class="hero-content">
+      <!-- Profile picture -->
+      <div class="profile-wrap" data-tilt>
+        <div class="profile-ring"></div>
+        <div class="profile-ring ring-2"></div>
+        <img
+          src="profile.jpeg"
+          alt="Photo de profil Hjar"
+          class="profile-img"
+          id="profileImg"
+        />
+        <div class="profile-badge">
+          <i class="fas fa-code"></i>
+        </div>
+      </div>
+ 
+      <div class="hero-text">
+        <div class="hero-tag"><span class="dot"></span> Disponible pour stage</div>
+        <h1 class="hero-name">
+          <span class="name-line" id="nameFirst">Hajar</span>
+          <span class="name-line name-last" id="nameLast">Laaouina</span>
+        </h1>
+        <div class="hero-title">
+          <span class="title-prefix">&lt;</span>
+          <span id="typedTitle"></span>
+          <span class="cursor-blink">|</span>
+          <span class="title-suffix">/&gt;</span>
+        </div>
+        <p class="hero-sub">
+          Étudiante passionnée en <strong>deuxième année Informatique</strong> · Développeur Web 
+        </p>
+ 
+        <div class="hero-contacts">
+          <a href="mailto:alex.dupont@email.com" class="contact-chip">
+            <i class="fas fa-envelope"></i> laaouinahajar690@gmail.com
+          </a>
+          <a href="https://linkedin.com" target="_blank" class="contact-chip">
+            <i class="fab fa-linkedin"></i> LinkedIn
+          </a>
+          <a href="https://github.com" target="_blank" class="contact-chip">
+            <i class="fab fa-github"></i> GitHub
+          </a>
+        </div>
+ 
+        <!-- MODIFICATION : suppression du btn-secondary (télécharger CV) -->
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">
+            <span>Voir mes projets</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </header>
+ 
+  <!-- ══════════════════════════════════════
+       SECTION : À PROPOS
+  ══════════════════════════════════════ -->
+  <section id="about" class="section reveal-section">
+    <div class="container">
+      <div class="section-label"><span>01</span> À PROPOS</div>
+      <h2 class="section-title">Qui suis-je <span class="accent">?</span></h2>
+ 
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="about-lead">
+            Passionné par le monde  numérique et les technologies de l'information, je suis actuellement en
+            <strong>deuxième année de Licence en Sciences Informatiques</strong>.
+          </p>
+        
+          <p>
+            Mon parcours m'a amené à explorer plusieurs langages et paradigmes de programmation —
+            du bas niveau avec le <strong>C et C++</strong> jusqu'au développement web moderne avec
+            <strong>HTML, CSS et JavaScript</strong>. J'aime concevoir des interfaces élégantes autant
+            qu'écrire du code propre et efficace.
+          </p>
+          <p>
+            Dans le cadre de mes études, j'ai réalisé plusieurs projets académiques, notamment : 
+            un <strong>jeu dde cachette</strong> intutilé de "The Adventure Of Survival"
+            et un <strong>site statistiques</strong> sur la Coupe du Monde 2026.  Ces expériences,
+            encadrées par mes professeurs, m'ont permis de développer des compétences essentielles
+            telles que le travail en équipe, la gestion de version avec Git, ainsi qu'une meilleure
+            compréhension de l'importance de l'expérience utilisateur (UX)
+          </p>
+          <p>
+            Mon ambition est de devenir <strong>une ingénieure en informatique</strong> , capable de concevoir et de développer
+            des solutions logicielles innovantes, performantes et centrées sur les besoins des utilisateurs. 
+            Je souhaite évoluer en tant que développeuse full-stack afin de maîtriser l'ensemble du processus
+            de création d'applications, de la conception des interfaces jusqu'à l'architecture technique.
+          </p>
+        </div>
+ 
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-number" data-target="2">0</div>
+            <div class="stat-label">Langages maîtrisés: <hr> Arabe: Langue maternelle <hr> Français</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="3">0</div>
+            <div class="stat-label">Projets réalisés</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="4">0</div>
+            <div class="stat-label">Certifications</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="2">0</div>
+            <div class="stat-label">Années d'études Supérieure </div>
+          </div>
+ 
+          <div class="about-certs">
+            <div class="cert-badge">
+              <i class="fas fa-certificate"></i>
+              <span>Microsoft Office Specialiste  Certifié</span>
+            </div>
+            <div class="cert-badge">
+              <i class="fas fa-laptop-code"></i>
+              <span>HP Learning</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ══════════════════════════════════════
+       SECTION : COMPÉTENCES
+  ══════════════════════════════════════ -->
+  <section id="skills" class="section reveal-section">
+    <div class="container">
+      <div class="section-label"><span>02</span> COMPÉTENCES</div>
+      <h2 class="section-title">Mon <span class="accent">stack</span></h2>
+ 
+      <div class="skills-grid">
+        <!-- MODIFICATION : Compétences techniques avec animations orbitales/hexagonales -->
+        <div class="skills-col">
+          <h3 class="skills-subtitle">Techniques</h3>
+
+          <div class="skills-orbit-container">
+            <!-- Centre -->
+            <div class="orbit-center">
+              <i class="fas fa-code"></i>
+              <span>Stack</span>
+            </div>
+
+            <!-- Planètes orbitales -->
+            <div class="orbit orbit-1">
+              <div class="orbit-planet" style="--delay:0s; --color:#e34f26;">
+                <i class="fab fa-html5"></i>
+                <span class="planet-label">HTML5</span>
+                <div class="planet-glow" style="--glow:#e34f26;"></div>
+              </div>
+            </div>
+            <div class="orbit orbit-2">
+              <div class="orbit-planet" style="--delay:-2s; --color:#1572b6;">
+                <i class="fab fa-css3-alt"></i>
+                <span class="planet-label">CSS3</span>
+                <div class="planet-glow" style="--glow:#1572b6;"></div>
+              </div>
+            </div>
+            <div class="orbit orbit-3">
+              <div class="orbit-planet" style="--delay:-4s; --color:#f7df1e;">
+                <i class="fab fa-js"></i>
+                <span class="planet-label">JS</span>
+                <div class="planet-glow" style="--glow:#f7df1e;"></div>
+              </div>
+            </div>
+            <div class="orbit orbit-4">
+              <div class="orbit-planet" style="--delay:-6s; --color:#00599c;">
+                <i class="fas fa-code"></i>
+                <span class="planet-label">C++</span>
+                <div class="planet-glow" style="--glow:#00599c;"></div>
+              </div>
+            </div>
+            <div class="orbit orbit-5">
+              <div class="orbit-planet" style="--delay:-8s; --color:#aaa;">
+                <i class="fas fa-terminal"></i>
+                <span class="planet-label">C</span>
+                <div class="planet-glow" style="--glow:#aaa;"></div>
+              </div>
+            </div>
+            <div class="orbit orbit-6">
+              <div class="orbit-planet" style="--delay:-10s; --color:#00758f;">
+                <i class="fas fa-database"></i>
+                <span class="planet-label">SQL</span>
+                <div class="planet-glow" style="--glow:#00758f;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hexagrid des niveaux -->
+          <div class="hex-skills">
+            <div class="hex-item" data-level="90">
+              <div class="hex-shape">
+                <div class="hex-fill" style="--pct:90%; --clr:#e34f26;"></div>
+                <div class="hex-icon"><i class="fab fa-html5"></i></div>
+              </div>
+              <span>HTML5</span>
+            </div>
+            <div class="hex-item" data-level="85">
+              <div class="hex-shape">
+                <div class="hex-fill" style="--pct:85%; --clr:#1572b6;"></div>
+                <div class="hex-icon"><i class="fab fa-css3-alt"></i></div>
+              </div>
+              <span>CSS3</span>
+            </div>
+            <div class="hex-item" data-level="75">
+              <div class="hex-shape">
+                <div class="hex-fill" style="--pct:75%; --clr:#f7df1e;"></div>
+                <div class="hex-icon"><i class="fab fa-js"></i></div>
+              </div>
+              <span>JS</span>
+            </div>
+            <div class="hex-item" data-level="70">
+              <div class="hex-shape">
+                <div class="hex-fill" style="--pct:70%; --clr:#00599c;"></div>
+                <div class="hex-icon"><i class="fas fa-code"></i></div>
+              </div>
+              <span>C++</span>
+            </div>
+            <div class="hex-item" data-level="65">
+              <div class="hex-shape">
+                <div class="hex-fill" style="--pct:65%; --clr:#aaa;"></div>
+                <div class="hex-icon"><i class="fas fa-terminal"></i></div>
+              </div>
+              <span>C</span>
+            </div>
+            <div class="hex-item" data-level="70">
+              <div class="hex-shape">
+                <div class="hex-fill" style="--pct:70%; --clr:#00758f;"></div>
+                <div class="hex-icon"><i class="fas fa-database"></i></div>
+              </div>
+              <span>SQL</span>
+            </div>
+          </div>
+        </div>
+ 
+        <!-- Compétences soft / outils -->
+        <div class="skills-col">
+          <h3 class="skills-subtitle">Outils & Technologies</h3>
+ 
+          <div class="tags-grid">
+            <span class="tag tag-tool"><i class="fab fa-github"></i> GitHub</span>
+            <span class="tag tag-tool"><i class="fas fa-code"></i> VS Code</span>
+            <span class="tag tag-tool"><i class="fas fa-database"></i> SQL</span>
+            <span class="tag tag-tool"><i class="fab fa-linux"></i> Linux</span>
+          </div>
+ 
+          <h3 class="skills-subtitle" style="margin-top:2rem;">Compétences Transversales</h3>
+          <div class="tags-grid">
+            <span class="tag tag-soft"><i class="fas fa-users"></i> Travail en équipe</span>
+            <span class="tag tag-soft"><i class="fas fa-lightbulb"></i> Créativité</span>
+            <span class="tag tag-soft"><i class="fas fa-brain"></i> Esprit d'analyse</span>
+            <span class="tag tag-soft"><i class="fas fa-clock"></i> Rigueur</span>
+            <span class="tag tag-soft"><i class="fas fa-rocket"></i> Initiative</span>
+            <span class="tag tag-soft"><i class="fas fa-sync-alt"></i> Adaptabilité</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ══════════════════════════════════════
+       SECTION : FORMATION
+  ══════════════════════════════════════ -->
+  <section id="education" class="section reveal-section">
+    <div class="container">
+      <div class="section-label"><span>03</span> FORMATION</div>
+      <h2 class="section-title">Mon <span class="accent">parcours</span></h2>
+ 
+      <div class="timeline">
+ 
+        <div class="timeline-item" data-index="0">
+          <div class="timeline-dot"><i class="fas fa-graduation-cap"></i></div>
+          <div class="timeline-card">
+            <div class="timeline-date">2025-2026 — En cours</div>
+            <h3>Licence L2 — Sciences Informatiques</h3>
+            <p class="timeline-school"><i class="fas fa-university"></i> Université Cadi Ayyad — Faculté des Sciences Semlalia</p>
+            <p>Actuellement en deuxième année de Licence en Sciences Informatiques à l'Université Cadi Ayyad (Faculté des Sciences Semlalia), 
+                je développe des compétences solides en algorithmique avancée et en programmation orientée objet avec C++.
+                Ma formation couvre également les bases de données, les réseaux informatiques ainsi que le développement web, 
+                me permettant d'acquérir une vision globale du développement logiciel.</p>
+            <div class="timeline-tags">
+              <span>C++</span><span>SQL</span><span>Web</span><span>Algo</span><span>Architecture des ordinateurs</span>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="timeline-item" data-index="1">
+          <div class="timeline-dot"><i class="fas fa-book"></i></div>
+          <div class="timeline-card">
+            <div class="timeline-date">2024 — 2025</div>
+            <h3>Licence L1 — MIP</h3>
+            <p class="timeline-school"><i class="fas fa-university"></i>Université Cadi Ayyad — Faculté des Sciences Semlalia</p>
+            <p>Formation pluridisciplinaire en mathématiques, informatique et physique, incluant une initiation à la programmation en Python, 
+                à la logique formelle et aux concepts fondamentaux des systèmes informatiques.</p>
+            <div class="timeline-tags">
+              <span>Python</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-index="4">
+          <div class="timeline-dot"><i class="fas fa-school"></i></div>
+          <div class="timeline-card">
+            <div class="timeline-date">2024</div>
+            <h3>Baccalauréat — Sciences physique</h3>
+            <p class="timeline-school"><i class="fas fa-school"></i> Lycée Ghazal Adam</p>
+            <p>Obtention du baccalauréat scientifique avec mention bien. </p>
+            
+          </div>
+        </div>
+ 
+      </div>
+ 
+      <!-- Accordéon jQuery pour détails supplémentaires -->
+      <div class="accordion-wrap">
+        <h3 class="accordion-title-main">Cours en ligne complémentaires</h3>
+        <div class="accordion">
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span><i class="fab fa-js"></i> JavaScript & jQuery — Udemy</span>
+              <i class="fas fa-chevron-down acc-icon"></i>
+            </button>
+            <div class="accordion-body">
+              <p>Formation complète couvrant les fondamentaux de JavaScript ES6+, la manipulation du DOM avec jQuery, les appels AJAX et les animations. Projet final : une application météo interactive.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span><i class="fab fa-react"></i> React.js — OpenClassrooms</span>
+              <i class="fas fa-chevron-down acc-icon"></i>
+            </button>
+            <div class="accordion-body">
+              <p>Introduction aux composants fonctionnels React, hooks (useState, useEffect), gestion des props et du state, routing avec React Router. Construction d'une SPA complète.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span><i class="fas fa-database"></i> Bases de données SQL — Coursera</span>
+              <i class="fas fa-chevron-down acc-icon"></i>
+            </button>
+            <div class="accordion-body">
+              <p>Modélisation relationnelle, requêtes SQL avancées, jointures, sous-requêtes, procédures stockées et introduction à la normalisation des données.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ══════════════════════════════════════
+       SECTION : PROJETS (React)
+  ══════════════════════════════════════ -->
+  <section id="projects" class="section reveal-section">
+    <div class="container">
+      <div class="section-label"><span>04</span> PROJETS</div>
+      <h2 class="section-title">Mes <span class="accent">créations</span></h2>
+ 
+      <!-- Filter tabs (jQuery) -->
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-btn active" data-filter="all">Tous</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="game">Jeu</button>
+      </div>
+ 
+      <!-- React mount point -->
+      <div id="react-projects"></div>
+    </div>
+  </section>
+ 
+  <!-- ══════════════════════════════════════
+       SECTION : CONTACT (React)
+  ══════════════════════════════════════ -->
+  <section id="contact" class="section reveal-section">
+    <!-- Orbes décoratifs animés -->
+    <div class="contact-orb contact-orb-1"></div>
+    <div class="contact-orb contact-orb-2"></div>
+    <div class="contact-orb contact-orb-3"></div>
+    <!-- Grille de points décorative -->
+    <div class="contact-dots-grid"></div>
+
+    <div class="container">
+      <div class="section-label"><span>05</span> CONTACT</div>
+      <h2 class="section-title">Travaillons <span class="accent">ensemble</span></h2>
+
+      <!-- Ligne décorative animée -->
+      <div class="contact-divider">
+        <div class="contact-divider-line"></div>
+        <div class="contact-divider-icon"><i class="fas fa-paper-plane"></i></div>
+        <div class="contact-divider-line"></div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="contact-lead">
+            Un projet en tête ? Une question ? N'hésitez pas à me contacter,
+            je réponds généralement sous 24h.
+          </p>
+
+          <!-- Badges de disponibilité -->
+          <div class="contact-availability">
+            <span class="availability-dot"></span>
+            <span>Disponible pour stage &amp; projets</span>
+          </div>
+
+          <div class="contact-items">
+            <a href="mailto:h.laaouina6458@uca.ac.ma" class="contact-item contact-item--link">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+                <div class="contact-icon-ring"></div>
+              </div>
+              <div>
+                <div class="contact-item-label">Email</div>
+                <div class="contact-item-val">h.laaouina6458@uca.ac.ma</div>
+              </div>
+              <i class="fas fa-arrow-right contact-item-arrow"></i>
+            </a>
+            <a href="https://github.com/hlaaouina6458-stack" target="_blank" class="contact-item contact-item--link">
+              <div class="contact-icon">
+                <i class="fab fa-github"></i>
+                <div class="contact-icon-ring"></div>
+              </div>
+              <div>
+                <div class="contact-item-label">GitHub</div>
+                <div class="contact-item-val">hlaaouina6458-stack</div>
+              </div>
+              <i class="fas fa-arrow-right contact-item-arrow"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/hajar-laaouina-5090353b0/" target="_blank" class="contact-item contact-item--link">
+              <div class="contact-icon">
+                <i class="fab fa-linkedin"></i>
+                <div class="contact-icon-ring"></div>
+              </div>
+              <div>
+                <div class="contact-item-label">LinkedIn</div>
+                <div class="contact-item-val">Hajar Laaouina</div>
+              </div>
+              <i class="fas fa-arrow-right contact-item-arrow"></i>
+            </a>
+          </div>
+
+          <!-- Message de réponse rapide -->
+          <div class="contact-response-badge">
+            <i class="fas fa-bolt"></i>
+            <span>Réponse rapide garantie</span>
+          </div>
+        </div>
+ 
+        <!-- React Contact Form -->
+        <div id="react-contact"></div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-logo"><span class="accent"></span></div>
+      <p class="footer-copy">
+        &copy; 2026 Tout droits reservé &amp; développé par H-L
+        <span class="accent"></span>  &amp; 
+      </p>
+      <div class="footer-links">
+        <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:alex.dupont@email.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+ 
+  <!-- ══════════════════════════════════════
+       REACT COMPONENTS
+  ══════════════════════════════════════ -->
+  <script type="text/babel">
+ 
+    // ── 1. ProjectCard Component ──────────────────────────────────
+    function ProjectCard({ title, description, tags, link, demo, category, icon, color, collab, index }) {
+      const [hovered, setHovered] = React.useState(false);
+      const [visible, setVisible] = React.useState(false);
+      const cardRef = React.useRef(null);
+
+      // Apparition séquentielle déclenchée par le scroll (IntersectionObserver)
+      React.useEffect(() => {
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) {
+              const timer = setTimeout(() => setVisible(true), index * 280);
+              observer.disconnect();
+              return () => clearTimeout(timer);
+            }
+          },
+          { threshold: 0.15 }
+        );
+        if (cardRef.current) observer.observe(cardRef.current);
+        return () => observer.disconnect();
+      }, [index]);
+ 
+      return (
+        <div
+          ref={cardRef}
+          className={`project-card project-card--${category} ${visible ? 'project-card--visible' : ''}`}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          data-category={category}
+          style={{ '--card-index': index }}
+        >
+          {/* Particules flottantes décoratives */}
+          <div className="card-particles">
+            <span></span><span></span><span></span>
+          </div>
+
+          <div className="project-card-top" style={{ background: color }}>
+            <div className="project-card-icon">{icon}</div>
+            {collab && <div className="project-badge">En binôme</div>}
+            {/* Effet shine au hover */}
+            <div className={`card-shine ${hovered ? 'active' : ''}`}></div>
+          </div>
+          <div className="project-card-body">
+            <h3 className="project-card-title">{title}</h3>
+            <p className="project-card-desc">{description}</p>
+            <div className="project-card-tags">
+              {tags.map((t, i) => <span key={i} className="project-tag" style={{ '--tag-delay': `${i * 60}ms` }}>{t}</span>)}
+            </div>
+          </div>
+          <div className={`project-card-footer ${hovered ? 'hovered' : ''}`}>
+            {link && (
+              <a href={link} target="_blank" rel="noreferrer" className="project-link">
+                <i className="fab fa-github"></i> Code source
+              </a>
+            )}
+            {demo && (
+              <a href={demo} target="_blank" rel="noreferrer" className="project-link project-link--demo">
+                <i className="fas fa-external-link-alt"></i> Démo live
+              </a>
+            )}
+          </div>
+
+          {/* Bordure animée au hover */}
+          <div className="card-border-anim"></div>
+        </div>
+      );
+    }
+ 
+    // ── 2. ProjectsGrid Component ─────────────────────────────────
+    function ProjectsGrid() {
+      const projects = [
+        {
+          title: "Statistiques Coupe du Monde 2026",
+          description: "Ce site web dédié à la Coupe du Monde 2026, organisée par les États-Unis, le Mexique et le Canada. L'objectif était de regrouper en un seul espace les informations essentielles du tournoi et de proposer une plateforme claire, structurée et accessible, offrant aux utilisateurs une navigation fluide et une expérience agréable.",
+          tags: ["HTML", "CSS", "JavaScript",],
+          link: "https://hajarmalak2026.github.io/WC26NEWS/ ",
+          category: "web",
+          icon: "⚽",
+          color: "linear-gradient(135deg, #ff6a00, #ee0979)",
+          collab: true
+        },
+        {
+          title: "The Adventure of Survival",
+          description: "Le jeu « The Adventure of Survival » est un jeu de plateforme 2D à défilement horizontal. L'objectif du jeu est de représenter le parcours scolaire à travers plusieurs niveaux (primaire, collège, lycée, université), où le joueur doit éviter des obstacles symbolisant les défis académiques et sociaux et atteindre son objectif final, qui consiste à obtenir son diplôme dans un temps limité.",
+          tags: ["C++", "SFML", "POO", "2D Game"],
+          link: "https://github.com/hlaaouina6458-stack/Projet_adventure.git",
+          demo: null,
+          category: "game",
+          icon: "🎮",
+          color: "linear-gradient(135deg, #1a1a2e, #e94560)",
+          collab: true
+        },
+        {
+          title: "CV Interactif Personnel",
+          description: "Ce CV en ligne que vous consultez actuellement ! Réalisé avec HTML5, CSS3, jQuery pour les animations et React pour les composants dynamiques. Hébergé sur GitHub Pages.",
+          tags: ["HTML5", "CSS3", "jQuery", "React", "GitHub Pages"],
+          link: "https://github.com/alexdupont",
+          
+          category: "web",
+          icon: "💼",
+          color: "linear-gradient(135deg, #ff8c00, #ff4500)",
+          collab: false
+        }
+      ];
+ 
+      return (
+        <div className="projects-grid" id="projectsGrid">
+          {projects.map((p, i) => (
+            <ProjectCard key={i} {...p} index={i} />
+          ))}
+        </div>
+      );
+    }
+ 
+    // ── 3. ContactForm Component ──────────────────────────────────
+    function ContactForm() {
+      const [form, setForm] = React.useState({ name: '', email: '', message: '' });
+      const [errors, setErrors] = React.useState({});
+      const [status, setStatus] = React.useState('idle'); // idle | loading | success | error
+ 
+      const validate = () => {
+        const errs = {};
+        if (!form.name.trim()) errs.name = 'Le nom est requis';
+        if (!form.email.trim()) {
+          errs.email = "L'email est requis";
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+          errs.email = 'Format email invalide';
+        }
+        if (!form.message.trim()) errs.message = 'Le message est requis';
+        else if (form.message.trim().length < 10) errs.message = 'Message trop court (min 10 caractères)';
+        return errs;
+      };
+ 
+      const handleChange = (e) => {
+        const { name, value } = e.target;
+        setForm(prev => ({ ...prev, [name]: value }));
+        if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }));
+      };
+ 
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        const errs = validate();
+        if (Object.keys(errs).length > 0) {
+          setErrors(errs);
+          // jQuery shake animation
+          window.$('#react-contact .contact-form').addClass('shake');
+          setTimeout(() => window.$('#react-contact .contact-form').removeClass('shake'), 600);
+          return;
+        }
+        setStatus('loading');
+        setTimeout(() => {
+          setStatus('success');
+          setForm({ name: '', email: '', message: '' });
+          setTimeout(() => setStatus('idle'), 4000);
+        }, 1500);
+      };
+ 
+      return (
+        <div className="contact-form-wrap">
+          {status === 'success' ? (
+            <div className="form-success">
+              <div className="success-icon">
+                <i className="fas fa-check-circle"></i>
+              </div>
+              <h3>Message envoyé !</h3>
+              <p>Merci de m'avoir contacté, je vous répondrai rapidement.</p>
+            </div>
+          ) : (
+            <form className="contact-form" onSubmit={handleSubmit} noValidate>
+              <div className={`form-group ${errors.name ? 'has-error' : ''}`}>
+                <label htmlFor="cf-name">
+                  <i className="fas fa-user"></i> Nom complet
+                </label>
+                <input
+                  type="text"
+                  id="cf-name"
+                  name="name"
+                  placeholder="Votre nom"
+                  value={form.name}
+                  onChange={handleChange}
+                  className={errors.name ? 'input-error' : ''}
+                />
+                {errors.name && <span className="error-msg"><i className="fas fa-exclamation-circle"></i> {errors.name}</span>}
+              </div>
+ 
+              <div className={`form-group ${errors.email ? 'has-error' : ''}`}>
+                <label htmlFor="cf-email">
+                  <i className="fas fa-envelope"></i> Adresse email
+                </label>
+                <input
+                  type="email"
+                  id="cf-email"
+                  name="email"
+                  placeholder="votre@email.com"
+                  value={form.email}
+                  onChange={handleChange}
+                  className={errors.email ? 'input-error' : ''}
+                />
+                {errors.email && <span className="error-msg"><i className="fas fa-exclamation-circle"></i> {errors.email}</span>}
+              </div>
+ 
+              <div className={`form-group ${errors.message ? 'has-error' : ''}`}>
+                <label htmlFor="cf-message">
+                  <i className="fas fa-comment-dots"></i> Message
+                </label>
+                <textarea
+                  id="cf-message"
+                  name="message"
+                  placeholder="Décrivez votre projet ou votre question..."
+                  rows="5"
+                  value={form.message}
+                  onChange={handleChange}
+                  className={errors.message ? 'input-error' : ''}
+                ></textarea>
+                {errors.message && <span className="error-msg"><i className="fas fa-exclamation-circle"></i> {errors.message}</span>}
+              </div>
+ 
+              <button type="submit" className={`btn-submit ${status === 'loading' ? 'loading' : ''}`} disabled={status === 'loading'}>
+                {status === 'loading' ? (
+                  <><i className="fas fa-spinner fa-spin"></i> Envoi en cours...</>
+                ) : (
+                  <><span>Envoyer le message</span> <i className="fas fa-paper-plane"></i></>
+                )}
+              </button>
+            </form>
+          )}
+        </div>
+      );
+    }
+ 
+    // ── Mount React Components ────────────────────────────────────
+    const projectsRoot = ReactDOM.createRoot(document.getElementById('react-projects'));
+    projectsRoot.render(<ProjectsGrid />);
+ 
+    const contactRoot = ReactDOM.createRoot(document.getElementById('react-contact'));
+    contactRoot.render(<ContactForm />);
+ 
+  </script>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
